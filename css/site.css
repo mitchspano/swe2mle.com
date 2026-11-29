@@ -172,26 +172,61 @@ h1.wordmark {
   font-size: 0.92rem;
 }
 
+.still figcaption a {
+  color: var(--text);
+}
+
 .prose {
   max-width: 36rem;
-  margin-top: 1.75rem;
+  margin-top: 1.6rem;
 }
 
 .prose p {
   margin: 0 0 1rem;
 }
 
-.prose a,
-.who a {
-  color: var(--text);
-}
-
-.who {
+.byline {
+  margin: 0 0 0.35rem;
   color: var(--muted);
 }
 
+.home h1 {
+  margin: 0 0 0.85rem;
+  max-width: 16em;
+  font-weight: 300;
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.prose a {
+  color: var(--text);
+}
+
 .syllabus {
-  margin-top: 2.75rem;
+  margin-top: 2.5rem;
+}
+
+.syllabus > h2 {
+  margin: 0 0 1rem;
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.syllabus > h3 {
+  margin: 0 0 0.35rem;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.order {
+  max-width: 36rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
 }
 
 .series {

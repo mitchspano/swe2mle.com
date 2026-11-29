@@ -213,17 +213,12 @@ MARK = 'swe<span class="two">2</span><span class="mle">mle</span>'
 
 
 def header(home: bool = False) -> str:
-    if home:
-        brand = f'<h1 class="wordmark">{MARK}</h1>'
-        lessons = "#curriculum"
-    else:
-        brand = f'<a class="wordmark" href="/" aria-label="swe2mle, home">{MARK}</a>'
-        lessons = "/#curriculum"
+    lessons = "#curriculum" if home else "/#curriculum"
     return f"""<header class="site-header">
   <div class="wrap">
-    {brand}
+    <a class="wordmark" href="/" aria-label="swe2mle, home">{MARK}</a>
     <nav aria-label="Course">
-      <a href="{lessons}">Lessons</a>
+      <a href="{lessons}">Curriculum</a>
     </nav>
   </div>
 </header>"""
@@ -233,7 +228,7 @@ def footer(author: str) -> str:
     return f"""<footer class="site-footer">
   <div class="wrap foot">
     <a class="wordmark" href="/" aria-label="swe2mle, home">{MARK}</a>
-    <p>{e(author)} · <a href="https://mitchspano.com">mitchspano.com</a></p>
+    <p>{e(author)}</p>
   </div>
 </footer>"""
 
@@ -311,7 +306,7 @@ def lesson_groups(lessons: list[dict]) -> list[tuple[str | None, list[dict]]]:
 
 
 def series_section(series: dict, lessons: list[dict], embeds: dict[str, Embed]) -> str:
-    number = "Side" if series["id"] == "side" else series["id"]
+    number = series_name(series)
     note = f'\n  <p class="series-note">{e(series["note"])}</p>' if series.get("note") else ""
     blocks = []
     for part, group in lesson_groups(lessons):
@@ -339,20 +334,6 @@ def series_section(series: dict, lessons: list[dict], embeds: dict[str, Embed]) 
 
 
 # hero.png is a still of the Series 1 thumbnail (lessons/s1e01 Thumbnail).
-INTRO = (
-    "I make animated machine learning tutorials for software engineers, built with Manim. "
-    "Series 1 uses one running example throughout: predicting a house's sale price from its features."
-)
-ORDER = (
-    "Series 1–4 are the core and each builds on the one before; after that the series mostly "
-    "stand alone, though Series 8 needs Series 7 and Series 6 works best after Series 5."
-)
-ABOUT = (
-    "I'm Mitch Spano. Previously a Salesforce DevOps engineering manager at Google and "
-    "Director of Product Management at Salesforce. MS in Artificial Intelligence from UT Austin."
-)
-
-
 def home_page(data: dict, embeds: dict[str, Embed]) -> str:
     course = data["course"]
     flat = ordered(data)
@@ -360,16 +341,21 @@ def home_page(data: dict, embeds: dict[str, Embed]) -> str:
     for series, lesson in flat:
         grouped[series["id"]].append(lesson)
     sections = "\n".join(series_section(series, grouped[series["id"]], embeds) for series in data["series"])
+    numbered = [series for series in data["series"] if series["id"] != "side"]
+    stats = f"{len(numbered)} series · {len(data['lessons'])} lessons"
+    if any(series["id"] == "side" for series in data["series"]):
+        stats += " · a side track"
     first = flat[0][1]
     first_href = f"/lessons/{first['slug']}/"
+    description = f'{course["tagline"].rstrip(".")}. {course["pitch"]}'
     payload = {
         "@context": "https://schema.org",
         "@type": "Course",
         "name": course["title"],
-        "description": INTRO,
+        "description": description,
         "url": SITE + "/",
         "inLanguage": "en",
-        "provider": {"@type": "Person", "name": course["author"], "url": "https://mitchspano.com"},
+        "provider": {"@type": "Person", "name": course["author"]},
     }
     linked = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
     body = f"""<article class="wrap home">
@@ -377,20 +363,24 @@ def home_page(data: dict, embeds: dict[str, Embed]) -> str:
     <a href="{e(first_href)}">
       <img src="/assets/hero.png" width="1920" height="1080" alt="Learning Functions from Data. The frame the first lesson opens on.">
     </a>
-    <figcaption>Series 1 opens on this frame.</figcaption>
+    <figcaption><a href="{e(first_href)}">Start with episode 1</a></figcaption>
   </figure>
   <div class="prose">
-    <p>{e(INTRO)}</p>
-    <p>{e(ORDER)}</p>
-    <p class="who">{e(ABOUT)} <a href="https://mitchspano.com">mitchspano.com</a></p>
+    <p class="byline">{e(course["author"])}</p>
+    <h1>{e(course["headline"])}</h1>
+    <p>{e(course["tagline"])} {e(course["pitch"])}</p>
+    <p>{e(stats)}</p>
   </div>
   <div id="curriculum" class="syllabus">
+    <h2>Curriculum</h2>
+    <h3>Viewing order</h3>
+    <p class="order">{e(course["viewingOrder"])}</p>
     {sections}
   </div>
 </article>"""
     return document(
-        title=course["title"],
-        description=INTRO,
+        title=f'{course["title"]} · {course["headline"]}',
+        description=description,
         path="/",
         body=body,
         author=course["author"],
