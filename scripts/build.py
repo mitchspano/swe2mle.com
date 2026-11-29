@@ -35,37 +35,11 @@ REQUIRED = (
     "assets/fonts/SpaceGrotesk.ttf",
     "assets/fonts/JetBrainsMono.ttf",
     "assets/stars.svg",
-    "assets/og.png",
+    "assets/hero.png",
     "assets/favicon.svg",
     "assets/favicon.ico",
     "assets/apple-touch-icon.png",
 )
-
-ARROW = (
-    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
-    '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" '
-    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-)
-
-# Inputs blue, the parameter amber, the output green, loss pink.
-# Same roles as PALETTE.primary / secondary / positive / accent.
-LENS = """
-<svg class="emblem" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-  <g stroke="#8A87A6" stroke-width="1.6" stroke-linecap="round">
-    <path d="M36 46C58 46 70 80 88 80"/>
-    <path d="M36 80H88"/>
-    <path d="M36 114C58 114 70 80 88 80"/>
-    <path d="M88 80H128"/>
-  </g>
-  <path d="M128 66C114 38 96 40 84 62" stroke="#FF5C8A" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="36" cy="46" r="6" fill="#5B9DFF"/>
-  <circle cx="36" cy="80" r="6" fill="#5B9DFF"/>
-  <circle cx="36" cy="114" r="6" fill="#5B9DFF"/>
-  <circle cx="88" cy="80" r="8" fill="#FFB547"/>
-  <circle cx="128" cy="80" r="7" fill="#3DDC97"/>
-</svg>
-""".strip()
-
 
 class VideoError(Exception):
     pass
@@ -235,19 +209,21 @@ def ordered(data: dict) -> list[tuple[dict, dict]]:
     return flat
 
 
-def pill(href: str, label: str) -> str:
-    return (
-        f'<a class="pill" href="{e(href)}"><span class="label">{e(label)}</span>'
-        f'<span class="knob" aria-hidden="true">{ARROW}</span></a>'
-    )
+MARK = 'swe<span class="two">2</span><span class="mle">mle</span>'
 
 
-def header() -> str:
-    return """<header class="site-header">
+def header(home: bool = False) -> str:
+    if home:
+        brand = f'<h1 class="wordmark">{MARK}</h1>'
+        lessons = "#curriculum"
+    else:
+        brand = f'<a class="wordmark" href="/" aria-label="swe2mle, home">{MARK}</a>'
+        lessons = "/#curriculum"
+    return f"""<header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="/" aria-label="swe2mle, home">swe<span class="two">2</span><span class="mle">mle</span></a>
+    {brand}
     <nav aria-label="Course">
-      <a href="/#curriculum">Curriculum</a>
+      <a href="{lessons}">Lessons</a>
     </nav>
   </div>
 </header>"""
@@ -255,9 +231,9 @@ def header() -> str:
 
 def footer(author: str) -> str:
     return f"""<footer class="site-footer">
-  <div class="wrap">
-    <a class="wordmark" href="/" aria-label="swe2mle, home">swe<span class="two">2</span><span class="mle">mle</span></a>
-    <p>{e(author)}</p>
+  <div class="wrap foot">
+    <a class="wordmark" href="/" aria-label="swe2mle, home">{MARK}</a>
+    <p>{e(author)} · <a href="https://mitchspano.com">mitchspano.com</a></p>
   </div>
 </footer>"""
 
@@ -271,6 +247,7 @@ def document(
     author: str,
     og_title: str | None = None,
     extra_head: str = "",
+    home: bool = False,
 ) -> str:
     canonical = SITE + path
     social_title = og_title or title
@@ -290,14 +267,14 @@ def document(
 <meta property="og:title" content="{e(social_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{SITE}/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="swe2mle. Find the function. Software engineer to machine learning engineer.">
+<meta property="og:image" content="{SITE}/assets/hero.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Learning Functions from Data. The frame the first lesson opens on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(social_title)}">
 <meta name="twitter:description" content="{e(description)}">
-<meta name="twitter:image" content="{SITE}/assets/og.png">
+<meta name="twitter:image" content="{SITE}/assets/hero.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -307,7 +284,7 @@ def document(
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-{header()}
+{header(home)}
 <main id="content">
 {body}
 </main>
@@ -334,34 +311,46 @@ def lesson_groups(lessons: list[dict]) -> list[tuple[str | None, list[dict]]]:
 
 
 def series_section(series: dict, lessons: list[dict], embeds: dict[str, Embed]) -> str:
-    label = series_name(series)
-    note = f'\n    <p class="series-note">{e(series["note"])}</p>' if series.get("note") else ""
+    number = "Side" if series["id"] == "side" else series["id"]
+    note = f'\n  <p class="series-note">{e(series["note"])}</p>' if series.get("note") else ""
     blocks = []
     for part, group in lesson_groups(lessons):
         if part:
-            blocks.append(f'    <h4 class="part">{e(part)}</h4>')
+            blocks.append(f'  <h3 class="part">{e(part)}</h3>')
         items = []
         for lesson in group:
             href = f"/lessons/{lesson['slug']}/"
             items.append(
-                "      <li>\n"
-                f'        <a href="{e(href)}">\n'
-                f'          <span class="ep">{lesson["episode"]:02d}</span>\n'
-                f'          <span class="lesson-title">{e(lesson["title"])}</span>\n'
-                f"          {status_html(embeds[lesson['slug']])}\n"
-                "        </a>\n"
-                "      </li>"
+                "    <li>\n"
+                f'      <a href="{e(href)}">\n'
+                f'        <span class="ep">{lesson["episode"]:02d}</span>\n'
+                f'        <span class="lesson-title">{e(lesson["title"])}</span>\n'
+                f"        {status_html(embeds[lesson['slug']])}\n"
+                "      </a>\n"
+                "    </li>"
             )
-        blocks.append('    <ul class="lessons">\n' + "\n".join(items) + "\n    </ul>")
+        blocks.append('  <ol class="lessons">\n' + "\n".join(items) + "\n  </ol>")
     body = "\n".join(blocks)
-    return f"""<article class="series" id="{e(anchor_id(series))}">
-  <header class="series-head">
-    <p class="kicker">{e(label)}</p>
-    <h3>{e(series["title"])}</h3>
-    <p class="blurb">{e(series["blurb"])}</p>{note}
-  </header>
+    return f"""<section class="series" id="{e(anchor_id(series))}">
+  <h2><span class="num">{e(number)}</span> {e(series["title"])}</h2>
+  <p class="blurb">{e(series["blurb"])}</p>{note}
 {body}
-</article>"""
+</section>"""
+
+
+# hero.png is a still of the Series 1 thumbnail (lessons/s1e01 Thumbnail).
+INTRO = (
+    "I make animated machine learning tutorials for software engineers, built with Manim. "
+    "Series 1 uses one running example throughout: predicting a house's sale price from its features."
+)
+ORDER = (
+    "Series 1–4 are the core and each builds on the one before; after that the series mostly "
+    "stand alone, though Series 8 needs Series 7 and Series 6 works best after Series 5."
+)
+ABOUT = (
+    "I'm Mitch Spano. Previously a Salesforce DevOps engineering manager at Google and "
+    "Director of Product Management at Salesforce. MS in Artificial Intelligence from UT Austin."
+)
 
 
 def home_page(data: dict, embeds: dict[str, Embed]) -> str:
@@ -370,62 +359,44 @@ def home_page(data: dict, embeds: dict[str, Embed]) -> str:
     grouped = {series["id"]: [] for series in data["series"]}
     for series, lesson in flat:
         grouped[series["id"]].append(lesson)
-    numbered = [series for series in data["series"] if series["id"] != "side"]
-    stats = f"{len(numbered)} series · {len(data['lessons'])} lessons"
-    if any(series["id"] == "side" for series in data["series"]):
-        stats += " · a side track"
-    chips = []
-    for series in data["series"]:
-        href = f"/#{anchor_id(series)}"
-        if series["id"] == "side":
-            inner = e(series["short"])
-        else:
-            inner = f'<span>{e(series["id"])}</span>{e(series["short"])}'
-        chips.append(f'<a href="{e(href)}">{inner}</a>')
     sections = "\n".join(series_section(series, grouped[series["id"]], embeds) for series in data["series"])
     first = flat[0][1]
-    description = f'{course["tagline"].rstrip(".")}. {course["pitch"]}'
+    first_href = f"/lessons/{first['slug']}/"
     payload = {
         "@context": "https://schema.org",
         "@type": "Course",
         "name": course["title"],
-        "description": description,
+        "description": INTRO,
         "url": SITE + "/",
         "inLanguage": "en",
-        "provider": {"@type": "Person", "name": course["author"]},
+        "provider": {"@type": "Person", "name": course["author"], "url": "https://mitchspano.com"},
     }
     linked = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
-    body = f"""<section class="hero wrap">
-  <div class="hero-copy">
-    <p class="kicker">{e(course["author"])}</p>
-    <h1>{e(course["headline"])}</h1>
-    <p class="lede">{e(course["tagline"])} {e(course["pitch"])}</p>
-    <p class="stats">{e(stats)}</p>
-    {pill(f"/lessons/{first['slug']}/", "Start with episode 1")}
+    body = f"""<article class="wrap home">
+  <figure class="still">
+    <a href="{e(first_href)}">
+      <img src="/assets/hero.png" width="1920" height="1080" alt="Learning Functions from Data. The frame the first lesson opens on.">
+    </a>
+    <figcaption>Series 1 opens on this frame.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>{e(INTRO)}</p>
+    <p>{e(ORDER)}</p>
+    <p class="who">{e(ABOUT)} <a href="https://mitchspano.com">mitchspano.com</a></p>
   </div>
-  <div class="lens" aria-hidden="true">
-    {LENS}
+  <div id="curriculum" class="syllabus">
+    {sections}
   </div>
-</section>
-<section id="curriculum" class="wrap curriculum">
-  <h2 class="section-label">Curriculum</h2>
-  <div class="order">
-    <p class="kicker">Viewing order</p>
-    <p>{e(course["viewingOrder"])}</p>
-  </div>
-  <nav class="toc" aria-label="Series">
-    {"".join(chips)}
-  </nav>
-  {sections}
-</section>"""
+</article>"""
     return document(
-        title=f'{course["title"]} · {course["headline"]}',
-        description=description,
+        title=course["title"],
+        description=INTRO,
         path="/",
         body=body,
         author=course["author"],
         og_title=course["title"],
         extra_head=f'<script type="application/ld+json">{linked}</script>',
+        home=True,
     )
 
 
@@ -466,24 +437,24 @@ def player_html(lesson: dict, embed: Embed, poster: str | None, captions: str | 
         '<div class="player"><div class="soon">'
         '<p class="wordmark" aria-hidden="true">swe<span class="two">2</span><span class="mle">mle</span></p>'
         '<p class="soon-title">Coming soon</p>'
-        '<p class="soon-note">This lesson is on the map. The video is not up yet.</p>'
+        '<p class="soon-note">The video isn’t up yet.</p>'
         "</div></div>"
     )
 
 
 def endcard(flat: list[tuple[dict, dict]], index: int) -> str:
-    parts = ['<nav class="endcard" aria-label="More lessons">']
+    parts = ['<nav class="nextprev" aria-label="More lessons">']
     if index + 1 < len(flat):
         nxt = flat[index + 1][1]
-        parts.append('<h2 class="kicker">Up next</h2>')
-        parts.append(pill(f"/lessons/{nxt['slug']}/", nxt["title"]))
+        parts.append(
+            f'<a class="next" href="/lessons/{nxt["slug"]}/">Next<span>{e(nxt["title"])}</span></a>'
+        )
     else:
-        parts.append('<h2 class="kicker">End of the map</h2>')
-        parts.append(pill("/#curriculum", "Back to the curriculum"))
+        parts.append('<a class="next" href="/#curriculum">All lessons</a>')
     if index > 0:
         prev = flat[index - 1][1]
         parts.append(
-            f'<p class="prev-row"><a class="prev" href="/lessons/{prev["slug"]}/">Previous · {e(prev["title"])}</a></p>'
+            f'<a class="prev" href="/lessons/{prev["slug"]}/">Previous<span>{e(prev["title"])}</span></a>'
         )
     parts.append("</nav>")
     return "\n".join(parts)
@@ -525,7 +496,7 @@ def lesson_page(
     if index + 1 < len(flat):
         extra.append(f'<link rel="next" href="{SITE}/lessons/{flat[index + 1][1]["slug"]}/">')
     body = f"""<article class="wrap lesson">
-  <p class="kicker">{kicker_html(series, lesson)}</p>
+  <p class="context">{kicker_html(series, lesson)}</p>
   <h1>{e(lesson["title"])}</h1>
   <p class="summary">{e(lesson["description"])}</p>
   {player_html(lesson, embed, poster, captions)}
@@ -543,11 +514,9 @@ def lesson_page(
 
 
 def not_found_page(author: str) -> str:
-    body = f"""<article class="wrap lesson">
-  <p class="kicker">404</p>
-  <h1>That page is not on the map.</h1>
-  <p class="summary">The curriculum is the whole site.</p>
-  {pill("/#curriculum", "Back to the curriculum")}
+    body = """<article class="wrap lesson">
+  <h1>No such page.</h1>
+  <p><a class="next" href="/#curriculum">All lessons</a></p>
 </article>"""
     return document(
         title="Not found · swe2mle",
@@ -757,7 +726,8 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn("Inputs & outputs.", soon)
             self.assertIn("Coming soon", soon)
             self.assertNotIn("<iframe", soon)
-            self.assertIn("Up next", soon)
+            self.assertIn("Next", soon)
+            self.assertNotIn("pill", soon)
             watch = (root / "dist" / "lessons" / "s2e01-optimization" / "index.html").read_text(encoding="utf-8")
             self.assertIn("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0", watch)
             self.assertIn("Watch this", watch)
@@ -765,7 +735,8 @@ class BuildTests(unittest.TestCase):
             self.assertIn('src="/videos/ready.mp4"', local)
             self.assertTrue((root / "dist" / "videos" / "ready.mp4").is_file())
             self.assertEqual((root / "dist" / "CNAME").read_text(encoding="utf-8").strip(), "swe2mle.com")
-            self.assertIn("End of the map", local)
+            self.assertIn("All lessons", local)
+            self.assertNotIn("End of the map", local)
             self.assertIn(">Watch<", home)
             self.assertIn("Coming soon", home)
 
