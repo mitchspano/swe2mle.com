@@ -1,0 +1,1046 @@
+{
+  "course": {
+    "title": "swe2mle",
+    "tagline": "Animated machine learning tutorials for software engineers.",
+    "pitch": "Take a working software engineer all the way to a working ML engineer.",
+    "author": "Mitch Spano",
+    "headline": "Software engineer to machine learning engineer",
+    "viewingOrder": "Series 1–4 are the core, and each one builds on the one before. After that, the series mostly stand alone and can come out in parallel. Series 8 needs Series 7. Series 6 works best after Series 5."
+  },
+  "series": [
+    {
+      "id": "1",
+      "short": "Foundations",
+      "title": "Machine Learning Foundations",
+      "blurb": "How can a program learn from data, and how do we know it worked?",
+      "note": "Running example: predicting a house's sale price from its features (sqft, bedrooms, age, …)."
+    },
+    {
+      "id": "2",
+      "short": "Optimization",
+      "title": "Optimization",
+      "blurb": "How \"learning\" becomes \"finding the minimum\", and when we can guarantee we'll find it."
+    },
+    {
+      "id": "3",
+      "short": "Deep networks",
+      "title": "Deep Neural Networks",
+      "blurb": "How network architecture works, and why training deep networks is hard."
+    },
+    {
+      "id": "4",
+      "short": "Transformers",
+      "title": "Transformers and Serving Them",
+      "blurb": "The architecture behind modern AI, and the math of what it costs to train and run."
+    },
+    {
+      "id": "5",
+      "short": "LLMs",
+      "title": "Building with LLMs",
+      "blurb": "Adapting large models and building products on top of them.",
+      "note": "Alignment is covered here at the level of intuition. The full reinforcement-learning treatment is in Series 8."
+    },
+    {
+      "id": "6",
+      "short": "Generative",
+      "title": "Generative Models",
+      "blurb": "Estimating an unknown probability distribution from samples, and turning simple noise into new data.",
+      "note": "Recurring visual: every model learns the same 2D target distribution, with its samples animated out of a Gaussian."
+    },
+    {
+      "id": "7",
+      "short": "RL I",
+      "title": "Reinforcement Learning I: Tabular Methods",
+      "blurb": "Learning from rewards instead of labels. Follows Sutton & Barto, Part I."
+    },
+    {
+      "id": "8",
+      "short": "RL II",
+      "title": "Reinforcement Learning II: Approximation and Deep RL",
+      "blurb": "Scaling reinforcement learning with function approximation and neural networks. Sutton & Barto, Parts II–III, plus modern methods.",
+      "note": "Needs Series 7."
+    },
+    {
+      "id": "9",
+      "short": "Production",
+      "title": "ML in Production",
+      "blurb": "Where SWE experience becomes a superpower."
+    },
+    {
+      "id": "10",
+      "short": "Advanced",
+      "title": "Advanced Topics",
+      "blurb": "Pick-and-choose deep dives."
+    },
+    {
+      "id": "side",
+      "short": "Side track",
+      "title": "Making the Switch",
+      "blurb": "Short, standalone videos that can come out alongside any series."
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "s1e01-what-is-machine-learning",
+      "series": "1",
+      "episode": 1,
+      "title": "What is machine learning?",
+      "description": "Inputs and outputs determine the function. Traditional programming writes the function; machine learning finds it from examples.",
+      "video": null
+    },
+    {
+      "slug": "s1e02-linear-algebra",
+      "series": "1",
+      "episode": 2,
+      "title": "Math toolkit: linear algebra",
+      "description": "Vectors, matrices, and the operations the rest of the series treats as known.",
+      "video": null
+    },
+    {
+      "slug": "s1e03-probability",
+      "series": "1",
+      "episode": 3,
+      "title": "Math toolkit: probability and statistics",
+      "description": "The probability and statistics the rest of the series leans on when the data is noisy.",
+      "video": null
+    },
+    {
+      "slug": "s1e04-calculus",
+      "series": "1",
+      "episode": 4,
+      "title": "Math toolkit: calculus and gradients",
+      "description": "Derivatives and gradients: how training knows which way to turn each parameter.",
+      "video": null
+    },
+    {
+      "slug": "s1e05-learning-problem",
+      "series": "1",
+      "episode": 5,
+      "title": "The learning problem: training error vs true error",
+      "description": "Error on the data you trained on, against error on the function you actually wanted.",
+      "video": null
+    },
+    {
+      "slug": "s1e06-pac-learning",
+      "series": "1",
+      "episode": 6,
+      "title": "PAC learning: when is learning even possible?",
+      "description": "A precise account of when learning from examples can be expected to work at all.",
+      "video": null
+    },
+    {
+      "slug": "s1e07-overfitting",
+      "series": "1",
+      "episode": 7,
+      "title": "Overfitting and the bias–variance tradeoff",
+      "description": "Fitting the training data too closely, and the tradeoff between a model that is too rigid and one that is too flexible.",
+      "video": null
+    },
+    {
+      "slug": "s1e08-train-validation-test",
+      "series": "1",
+      "episode": 8,
+      "title": "Train, validation, and test sets",
+      "description": "Holding data back so the score you report is one the model was not trained to pass.",
+      "video": null
+    },
+    {
+      "slug": "s1e09-metrics-and-leakage",
+      "series": "1",
+      "episode": 9,
+      "title": "Metrics and data leakage",
+      "description": "Choosing a metric that matches the decision, and the ways the answer sneaks into the inputs.",
+      "video": null
+    },
+    {
+      "slug": "s1e10-linear-logistic-regression",
+      "series": "1",
+      "episode": 10,
+      "title": "Linear and logistic regression",
+      "description": "A weighted sum of the features: a number out of linear regression, a probability out of logistic regression.",
+      "video": null
+    },
+    {
+      "slug": "s1e11-trees-and-forests",
+      "series": "1",
+      "episode": 11,
+      "title": "Decision trees and random forests",
+      "description": "Split the data into regions, then average many trees so no single one memorizes the sample.",
+      "video": null
+    },
+    {
+      "slug": "s1e12-gradient-boosting",
+      "series": "1",
+      "episode": 12,
+      "title": "Gradient boosting and XGBoost",
+      "description": "Trees trained in sequence, each one on what the trees before it still get wrong.",
+      "video": null
+    },
+    {
+      "slug": "s1e13-svms-and-kernels",
+      "series": "1",
+      "episode": 13,
+      "title": "Support vector machines and kernels",
+      "description": "Maximum-margin classifiers and kernels, at the level of intuition. The derivation is in Series 2.",
+      "video": null
+    },
+    {
+      "slug": "s1e14-unsupervised-learning",
+      "series": "1",
+      "episode": 14,
+      "title": "Unsupervised learning: clustering and PCA",
+      "description": "Structure when there is no label: grouping examples, and compressing features to the directions that vary.",
+      "video": null
+    },
+    {
+      "slug": "s1e15-perceptron",
+      "series": "1",
+      "episode": 15,
+      "title": "The perceptron, and where it fails",
+      "description": "The original learning rule for a linear classifier, and the patterns it cannot separate.",
+      "video": null
+    },
+    {
+      "slug": "s2e01-optimization",
+      "series": "2",
+      "episode": 1,
+      "title": "Optimization as the engine of ML",
+      "description": "Learning, written as a search for the parameters that minimize a loss.",
+      "video": null,
+      "part": "Convex optimization"
+    },
+    {
+      "slug": "s2e02-convex-sets",
+      "series": "2",
+      "episode": 2,
+      "title": "Convex sets and convex functions",
+      "description": "The shapes for which that search is well behaved.",
+      "video": null,
+      "part": "Convex optimization"
+    },
+    {
+      "slug": "s2e03-why-convexity-matters",
+      "series": "2",
+      "episode": 3,
+      "title": "Why convexity matters",
+      "description": "On a convex problem, every local minimum is a minimum of the whole problem.",
+      "video": null,
+      "part": "Convex optimization"
+    },
+    {
+      "slug": "s2e04-gradient-descent",
+      "series": "2",
+      "episode": 4,
+      "title": "Gradient descent",
+      "description": "Walking downhill on the loss: step sizes, convergence, and conditioning.",
+      "video": null,
+      "part": "Convex optimization"
+    },
+    {
+      "slug": "s2e05-second-order-methods",
+      "series": "2",
+      "episode": 5,
+      "title": "Second-order methods: Newton and L-BFGS",
+      "description": "Methods that use curvature, not just the slope: Newton and the quasi-Newton method L-BFGS.",
+      "video": null,
+      "part": "Convex optimization"
+    },
+    {
+      "slug": "s2e06-lagrange-multipliers",
+      "series": "2",
+      "episode": 6,
+      "title": "Constrained optimization and Lagrange multipliers",
+      "description": "Minimizing a loss when the parameters have to satisfy a constraint.",
+      "video": null,
+      "part": "Constraints & duality"
+    },
+    {
+      "slug": "s2e07-duality-kkt",
+      "series": "2",
+      "episode": 7,
+      "title": "Duality and the KKT conditions",
+      "description": "The dual problem, and the conditions that certify an optimum.",
+      "video": null,
+      "part": "Constraints & duality"
+    },
+    {
+      "slug": "s2e08-svm-dual",
+      "series": "2",
+      "episode": 8,
+      "title": "The SVM dual: where the kernel trick comes from",
+      "description": "The support vector machine rewritten so the kernel falls out. Follows the intuition from Series 1.",
+      "video": null,
+      "part": "Constraints & duality"
+    },
+    {
+      "slug": "s2e09-sgd",
+      "series": "2",
+      "episode": 9,
+      "title": "Stochastic gradient descent",
+      "description": "Estimating the gradient from a few examples at a time, and why the noise helps.",
+      "video": null,
+      "part": "Optimization at scale"
+    },
+    {
+      "slug": "s2e10-nonconvex-landscapes",
+      "series": "2",
+      "episode": 10,
+      "title": "Non-convex landscapes",
+      "description": "Saddle points and local minima in deep networks, once the loss is no longer a single bowl.",
+      "video": null,
+      "part": "Optimization at scale"
+    },
+    {
+      "slug": "s2e11-momentum-adam",
+      "series": "2",
+      "episode": 11,
+      "title": "Momentum, adaptive learning rates, and Adam",
+      "description": "The updates that make gradient descent practical on those landscapes.",
+      "video": null,
+      "part": "Optimization at scale"
+    },
+    {
+      "slug": "s2e12-regularization",
+      "series": "2",
+      "episode": 12,
+      "title": "Regularization as constrained optimization",
+      "description": "L1, L2, and sparsity: keeping weights small, written as a constraint.",
+      "video": null,
+      "part": "Optimization at scale"
+    },
+    {
+      "slug": "s3e01-multilayer-perceptrons",
+      "series": "3",
+      "episode": 1,
+      "title": "Multi-layer perceptrons",
+      "description": "Stacking neurons into layers.",
+      "video": null
+    },
+    {
+      "slug": "s3e02-backpropagation",
+      "series": "3",
+      "episode": 2,
+      "title": "Backpropagation and building autograd",
+      "description": "How a gradient gets from the loss back to every weight, and an autograd that does it.",
+      "video": null
+    },
+    {
+      "slug": "s3e03-optimizers-in-practice",
+      "series": "3",
+      "episode": 3,
+      "title": "Optimizers in practice",
+      "description": "Learning-rate schedules, warmup, and the tuning that makes an optimizer train a real network.",
+      "video": null
+    },
+    {
+      "slug": "s3e04-vanishing-gradients",
+      "series": "3",
+      "episode": 4,
+      "title": "Why deep networks are hard to train",
+      "description": "Vanishing and exploding gradients, and why depth makes them worse.",
+      "video": null
+    },
+    {
+      "slug": "s3e05-initialization-activations",
+      "series": "3",
+      "episode": 5,
+      "title": "Initialization and activation functions",
+      "description": "How the weights start, and which activations keep a signal alive through the layers.",
+      "video": null
+    },
+    {
+      "slug": "s3e06-normalization",
+      "series": "3",
+      "episode": 6,
+      "title": "Normalization: batch norm and layer norm",
+      "description": "What batch norm and layer norm each rescale, and why training depends on it.",
+      "video": null
+    },
+    {
+      "slug": "s3e07-residual-connections",
+      "series": "3",
+      "episode": 7,
+      "title": "Residual connections",
+      "description": "Skip connections that make depth trainable.",
+      "video": null
+    },
+    {
+      "slug": "s3e08-regularization",
+      "series": "3",
+      "episode": 8,
+      "title": "Regularization: dropout, weight decay, early stopping",
+      "description": "Dropout, weight decay, and early stopping.",
+      "video": null
+    },
+    {
+      "slug": "s3e09-pytorch",
+      "series": "3",
+      "episode": 9,
+      "title": "Moving to PyTorch",
+      "description": "The same ideas, trained in PyTorch instead of a toy implementation.",
+      "video": null
+    },
+    {
+      "slug": "s3e10-cnns",
+      "series": "3",
+      "episode": 10,
+      "title": "CNNs: architecture for images",
+      "description": "Convolutional networks, and why that architecture fits images.",
+      "video": null
+    },
+    {
+      "slug": "s3e11-rnns",
+      "series": "3",
+      "episode": 11,
+      "title": "RNNs: architecture for sequences",
+      "description": "Recurrent networks, and why that architecture fits sequences.",
+      "video": null
+    },
+    {
+      "slug": "s3e12-lstms-grus",
+      "series": "3",
+      "episode": 12,
+      "title": "LSTMs and GRUs",
+      "description": "Gated memory: what an LSTM or a GRU keeps, and what it forgets.",
+      "video": null
+    },
+    {
+      "slug": "s3e13-debugging-training",
+      "series": "3",
+      "episode": 13,
+      "title": "Debugging training: reading loss curves",
+      "description": "How to read a loss curve and decide what to change.",
+      "video": null
+    },
+    {
+      "slug": "s4e01-tokenization",
+      "series": "4",
+      "episode": 1,
+      "title": "Tokenization: from text to IDs",
+      "description": "From raw text to the integer IDs a model actually reads.",
+      "video": null,
+      "part": "The architecture"
+    },
+    {
+      "slug": "s4e02-embeddings",
+      "series": "4",
+      "episode": 2,
+      "title": "Embeddings",
+      "description": "Turning those IDs into vectors the rest of the network can use.",
+      "video": null,
+      "part": "The architecture"
+    },
+    {
+      "slug": "s4e03-attention",
+      "series": "4",
+      "episode": 3,
+      "title": "Attention",
+      "description": "How a model decides which parts of the input matter for each step of the output.",
+      "video": null,
+      "part": "The architecture"
+    },
+    {
+      "slug": "s4e04-the-transformer",
+      "series": "4",
+      "episode": 4,
+      "title": "The Transformer, piece by piece",
+      "description": "The whole architecture, assembled one piece at a time.",
+      "video": null,
+      "part": "The architecture"
+    },
+    {
+      "slug": "s4e05-language-modeling",
+      "series": "4",
+      "episode": 5,
+      "title": "Language modeling and decoding",
+      "description": "Predicting the next token: greedy decoding, sampling, and temperature.",
+      "video": null,
+      "part": "The architecture"
+    },
+    {
+      "slug": "s4e06-model-families",
+      "series": "4",
+      "episode": 6,
+      "title": "Model families",
+      "description": "Encoder, decoder, encoder–decoder, and mixture of experts.",
+      "video": null,
+      "part": "The architecture"
+    },
+    {
+      "slug": "s4e07-parameters-and-flops",
+      "series": "4",
+      "episode": 7,
+      "title": "Counting parameters and FLOPs",
+      "description": "How many parameters a model has, and what a forward pass costs in FLOPs.",
+      "video": null,
+      "part": "The cost"
+    },
+    {
+      "slug": "s4e08-training-memory",
+      "series": "4",
+      "episode": 8,
+      "title": "Training memory",
+      "description": "Where the memory goes: weights, gradients, optimizer state, and activations.",
+      "video": null,
+      "part": "The cost"
+    },
+    {
+      "slug": "s4e09-gpu-fundamentals",
+      "series": "4",
+      "episode": 9,
+      "title": "GPU fundamentals: compute vs memory bandwidth",
+      "description": "What a GPU is fast at, and when it is waiting on memory instead of math.",
+      "video": null,
+      "part": "The cost"
+    },
+    {
+      "slug": "s4e10-distributed-training",
+      "series": "4",
+      "episode": 10,
+      "title": "Distributed training",
+      "description": "Data, tensor, and pipeline parallelism: one training run across many GPUs.",
+      "video": null,
+      "part": "The cost"
+    },
+    {
+      "slug": "s4e11-kv-cache",
+      "series": "4",
+      "episode": 11,
+      "title": "Inference memory: the KV cache",
+      "description": "The key-value cache, and why inference memory grows with the sequence.",
+      "video": null,
+      "part": "The cost"
+    },
+    {
+      "slug": "s4e12-prefill-vs-decode",
+      "series": "4",
+      "episode": 12,
+      "title": "Prefill vs decode",
+      "description": "Prefill is compute-bound. Decode is memory-bound.",
+      "video": null,
+      "part": "The cost"
+    },
+    {
+      "slug": "s4e13-quantization",
+      "series": "4",
+      "episode": 13,
+      "title": "Quantization",
+      "description": "Storing the weights in fewer bits, and what that does to quality and cost.",
+      "video": null,
+      "part": "Making it cheaper"
+    },
+    {
+      "slug": "s4e14-paged-attention",
+      "series": "4",
+      "episode": 14,
+      "title": "Batching and paged attention",
+      "description": "Serving many requests at once without wasting the cache on empty slots.",
+      "video": null,
+      "part": "Making it cheaper"
+    },
+    {
+      "slug": "s4e15-speculative-decoding",
+      "series": "4",
+      "episode": 15,
+      "title": "Speculative decoding",
+      "description": "A small model drafts tokens, and the model you actually wanted checks them.",
+      "video": null,
+      "part": "Making it cheaper"
+    },
+    {
+      "slug": "s4e16-flashattention",
+      "series": "4",
+      "episode": 16,
+      "title": "FlashAttention and kernel fusion",
+      "description": "Less memory traffic for the same attention math.",
+      "video": null,
+      "part": "Making it cheaper"
+    },
+    {
+      "slug": "s5e01-pretraining",
+      "series": "5",
+      "episode": 1,
+      "title": "Pretraining and scaling laws",
+      "description": "How a large language model is pretrained, and what scaling laws say about doing more of it.",
+      "video": null
+    },
+    {
+      "slug": "s5e02-fine-tuning",
+      "series": "5",
+      "episode": 2,
+      "title": "Fine-tuning and parameter-efficient methods (LoRA)",
+      "description": "Adapting a pretrained model, including parameter-efficient methods such as LoRA.",
+      "video": null
+    },
+    {
+      "slug": "s5e03-alignment",
+      "series": "5",
+      "episode": 3,
+      "title": "Alignment: RLHF and DPO",
+      "description": "Alignment at the level of intuition. The full reinforcement-learning treatment is in Series 8.",
+      "video": null
+    },
+    {
+      "slug": "s5e04-prompting",
+      "series": "5",
+      "episode": 4,
+      "title": "Prompting and in-context learning",
+      "description": "Getting the task done from the prompt, including what a model picks up from examples in the context.",
+      "video": null
+    },
+    {
+      "slug": "s5e05-rag",
+      "series": "5",
+      "episode": 5,
+      "title": "Retrieval-augmented generation",
+      "description": "Looking information up at answer time, instead of hoping the model memorized it.",
+      "video": null
+    },
+    {
+      "slug": "s5e06-agents",
+      "series": "5",
+      "episode": 6,
+      "title": "Agents and tool use",
+      "description": "A model that can call tools, and the loop around those calls.",
+      "video": null
+    },
+    {
+      "slug": "s5e07-evaluating-llms",
+      "series": "5",
+      "episode": 7,
+      "title": "Evaluating LLMs",
+      "description": "How to tell whether a language-model system is actually working.",
+      "video": null
+    },
+    {
+      "slug": "s6e01-generative-modeling",
+      "series": "6",
+      "episode": 1,
+      "title": "The generative modeling problem",
+      "description": "Learning p(x) from samples: the problem every model in this series is solving.",
+      "video": null,
+      "part": "The core idea"
+    },
+    {
+      "slug": "s6e02-maximum-likelihood",
+      "series": "6",
+      "episode": 2,
+      "title": "Maximum likelihood and KL divergence",
+      "description": "Fitting a distribution by maximum likelihood, and KL divergence as the gap that leaves.",
+      "video": null,
+      "part": "The core idea"
+    },
+    {
+      "slug": "s6e03-latent-variables",
+      "series": "6",
+      "episode": 3,
+      "title": "Latent variables",
+      "description": "Complicated data built from simple noise, with latent variables in between.",
+      "video": null,
+      "part": "The core idea"
+    },
+    {
+      "slug": "s6e04-autoencoders",
+      "series": "6",
+      "episode": 4,
+      "title": "Autoencoders",
+      "description": "Compress an example into a latent code, then reconstruct it.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e05-vaes",
+      "series": "6",
+      "episode": 5,
+      "title": "Variational autoencoders",
+      "description": "The ELBO, and the reparameterization trick that lets you train through the sample.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e06-gans",
+      "series": "6",
+      "episode": 6,
+      "title": "GANs",
+      "description": "Generation as a two-player game between a generator and a discriminator.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e07-training-gans",
+      "series": "6",
+      "episode": 7,
+      "title": "Why GANs are hard to train",
+      "description": "Mode collapse, and Wasserstein GANs.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e08-normalizing-flows",
+      "series": "6",
+      "episode": 8,
+      "title": "Normalizing flows",
+      "description": "Invertible transforms, and the change-of-variables formula.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e09-autoregressive-models",
+      "series": "6",
+      "episode": 9,
+      "title": "Autoregressive models",
+      "description": "The chain rule of probability. The language models from Series 5, seen as generative models.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e10-diffusion-forward",
+      "series": "6",
+      "episode": 10,
+      "title": "Diffusion I: destroying data with noise",
+      "description": "The forward process: turning data into noise, on purpose.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e11-diffusion-reverse",
+      "series": "6",
+      "episode": 11,
+      "title": "Diffusion II: learning to denoise",
+      "description": "Score matching and DDPM: learning to walk the noise back to the data.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e12-conditioning",
+      "series": "6",
+      "episode": 12,
+      "title": "Conditioning and guidance",
+      "description": "Text-to-image, latent diffusion, and telling a generative model what you want.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e13-flow-matching",
+      "series": "6",
+      "episode": 13,
+      "title": "Flow matching",
+      "description": "One view that ties these families together.",
+      "video": null,
+      "part": "The model families"
+    },
+    {
+      "slug": "s6e14-comparing-families",
+      "series": "6",
+      "episode": 14,
+      "title": "Comparing the families",
+      "description": "Likelihood, sample quality, and speed, side by side.",
+      "video": null,
+      "part": "Recap"
+    },
+    {
+      "slug": "s7e01-what-is-rl",
+      "series": "7",
+      "episode": 1,
+      "title": "What is reinforcement learning?",
+      "description": "Agents, environments, and rewards. Sutton & Barto, Chapter 1.",
+      "video": null
+    },
+    {
+      "slug": "s7e02-bandits",
+      "series": "7",
+      "episode": 2,
+      "title": "Multi-armed bandits: explore vs exploit",
+      "description": "Explore or exploit, on the bandit. Chapter 2.",
+      "video": null
+    },
+    {
+      "slug": "s7e03-mdps",
+      "series": "7",
+      "episode": 3,
+      "title": "Markov decision processes",
+      "description": "States, actions, and the Markov assumption. Chapter 3.",
+      "video": null
+    },
+    {
+      "slug": "s7e04-bellman",
+      "series": "7",
+      "episode": 4,
+      "title": "Value functions and the Bellman equations",
+      "description": "What a policy is worth, written as a Bellman equation. Chapter 3.",
+      "video": null
+    },
+    {
+      "slug": "s7e05-dynamic-programming",
+      "series": "7",
+      "episode": 5,
+      "title": "Dynamic programming: policy and value iteration",
+      "description": "Policy iteration and value iteration, when the model of the environment is known. Chapter 4.",
+      "video": null
+    },
+    {
+      "slug": "s7e06-monte-carlo",
+      "series": "7",
+      "episode": 6,
+      "title": "Monte Carlo methods",
+      "description": "Learning from complete episodes. Chapter 5.",
+      "video": null
+    },
+    {
+      "slug": "s7e07-temporal-difference",
+      "series": "7",
+      "episode": 7,
+      "title": "Temporal-difference learning",
+      "description": "Updating a value from the next step, without waiting for the episode to end. Chapter 6.",
+      "video": null
+    },
+    {
+      "slug": "s7e08-sarsa-q-learning",
+      "series": "7",
+      "episode": 8,
+      "title": "SARSA vs Q-learning",
+      "description": "On-policy and off-policy control. Chapter 6.",
+      "video": null
+    },
+    {
+      "slug": "s7e09-n-step",
+      "series": "7",
+      "episode": 9,
+      "title": "n-step bootstrapping",
+      "description": "Between one-step temporal difference and a full Monte Carlo return. Chapter 7.",
+      "video": null
+    },
+    {
+      "slug": "s7e10-dyna",
+      "series": "7",
+      "episode": 10,
+      "title": "Planning and learning: Dyna",
+      "description": "Model-based reinforcement learning, and Dyna. Chapter 8.",
+      "video": null
+    },
+    {
+      "slug": "s8e01-function-approximation",
+      "series": "8",
+      "episode": 1,
+      "title": "Function approximation",
+      "description": "When a table of values does not scale. Chapter 9.",
+      "video": null
+    },
+    {
+      "slug": "s8e02-control-with-approximation",
+      "series": "8",
+      "episode": 2,
+      "title": "Control with approximation",
+      "description": "Acting, not just predicting, with a function approximator. Chapter 10.",
+      "video": null
+    },
+    {
+      "slug": "s8e03-deadly-triad",
+      "series": "8",
+      "episode": 3,
+      "title": "The deadly triad",
+      "description": "Off-policy learning, bootstrapping, and function approximation, together. Chapter 11.",
+      "video": null
+    },
+    {
+      "slug": "s8e04-eligibility-traces",
+      "series": "8",
+      "episode": 4,
+      "title": "Eligibility traces and TD(λ)",
+      "description": "Eligibility traces, and TD(λ). Chapter 12.",
+      "video": null
+    },
+    {
+      "slug": "s8e05-policy-gradients",
+      "series": "8",
+      "episode": 5,
+      "title": "Policy gradients and REINFORCE",
+      "description": "Updating the policy itself. REINFORCE. Chapter 13.",
+      "video": null
+    },
+    {
+      "slug": "s8e06-actor-critic",
+      "series": "8",
+      "episode": 6,
+      "title": "Actor–critic methods",
+      "description": "A policy and a value function, trained together. Chapter 13.",
+      "video": null
+    },
+    {
+      "slug": "s8e07-dqn",
+      "series": "8",
+      "episode": 7,
+      "title": "Deep Q-networks",
+      "description": "Q-learning with a neural network, on Atari. Chapter 16.",
+      "video": null
+    },
+    {
+      "slug": "s8e08-alphago",
+      "series": "8",
+      "episode": 8,
+      "title": "AlphaGo and AlphaZero",
+      "description": "Search plus a learned policy and value. Chapter 16.",
+      "video": null
+    },
+    {
+      "slug": "s8e09-ppo",
+      "series": "8",
+      "episode": 9,
+      "title": "PPO and modern policy optimization",
+      "description": "Proximal policy optimization, and where policy-gradient practice went after the book.",
+      "video": null
+    },
+    {
+      "slug": "s8e10-dopamine",
+      "series": "8",
+      "episode": 10,
+      "title": "RL in the brain: dopamine as TD error",
+      "description": "Dopamine as a temporal-difference error. Chapters 14 and 15.",
+      "video": null
+    },
+    {
+      "slug": "s8e11-rlhf",
+      "series": "8",
+      "episode": 11,
+      "title": "From RL to RLHF",
+      "description": "How language models are aligned. Beyond the book, and a return to Series 5.",
+      "video": null
+    },
+    {
+      "slug": "s9e01-data-pipelines",
+      "series": "9",
+      "episode": 1,
+      "title": "Data pipelines and feature stores",
+      "description": "Getting the same features to training and to serving.",
+      "video": null
+    },
+    {
+      "slug": "s9e02-experiment-tracking",
+      "series": "9",
+      "episode": 2,
+      "title": "Experiment tracking and reproducibility",
+      "description": "Knowing which run produced a model, and being able to produce it again.",
+      "video": null
+    },
+    {
+      "slug": "s9e03-model-serving",
+      "series": "9",
+      "episode": 3,
+      "title": "Model serving and autoscaling",
+      "description": "The infrastructure that answers requests, and how it scales.",
+      "video": null
+    },
+    {
+      "slug": "s9e04-monitoring",
+      "series": "9",
+      "episode": 4,
+      "title": "Monitoring, drift, and retraining",
+      "description": "Watching a deployed model, noticing when the world moves, and training again.",
+      "video": null
+    },
+    {
+      "slug": "s9e05-ab-testing",
+      "series": "9",
+      "episode": 5,
+      "title": "A/B testing ML systems",
+      "description": "Experiments when the thing under test is a model.",
+      "video": null
+    },
+    {
+      "slug": "s9e06-cost-planning",
+      "series": "9",
+      "episode": 6,
+      "title": "Cost and capacity planning",
+      "description": "What it costs to train and to serve, and how much capacity that takes.",
+      "video": null
+    },
+    {
+      "slug": "s10e01-multimodal",
+      "series": "10",
+      "episode": 1,
+      "title": "Beyond text: Vision Transformers and multimodal models",
+      "description": "Vision Transformers, and models that take more than text.",
+      "video": null
+    },
+    {
+      "slug": "s10e02-self-supervised",
+      "series": "10",
+      "episode": 2,
+      "title": "Self-supervised and contrastive learning",
+      "description": "Learning from the data itself, without labels you had to write down.",
+      "video": null
+    },
+    {
+      "slug": "s10e03-bayesian",
+      "series": "10",
+      "episode": 3,
+      "title": "Bayesian and probabilistic ML",
+      "description": "Predictions that carry a distribution, not only a point.",
+      "video": null
+    },
+    {
+      "slug": "s10e04-causal-inference",
+      "series": "10",
+      "episode": 4,
+      "title": "Causal inference",
+      "description": "What would change under an intervention, not only what correlates.",
+      "video": null
+    },
+    {
+      "slug": "s10e05-interpretability",
+      "series": "10",
+      "episode": 5,
+      "title": "Interpretability",
+      "description": "Asking a trained model what it is using.",
+      "video": null
+    },
+    {
+      "slug": "s10e06-efficient-ml",
+      "series": "10",
+      "episode": 6,
+      "title": "Efficient ML: distillation and pruning",
+      "description": "A smaller model that keeps most of what the large one learned.",
+      "video": null
+    },
+    {
+      "slug": "s10e07-reading-papers",
+      "series": "10",
+      "episode": 7,
+      "title": "How to read an ML paper",
+      "description": "Getting through a paper, and knowing what to believe.",
+      "video": null
+    },
+    {
+      "slug": "side-day-to-day",
+      "series": "side",
+      "episode": 1,
+      "title": "What ML engineers actually do day to day",
+      "description": "The work itself, past the job title.",
+      "video": null
+    },
+    {
+      "slug": "side-portfolio",
+      "series": "side",
+      "episode": 2,
+      "title": "Building a portfolio",
+      "description": "Work you can show, chosen so it reads as an engineer who builds models.",
+      "video": null
+    },
+    {
+      "slug": "side-interviews",
+      "series": "side",
+      "episode": 3,
+      "title": "ML interviews",
+      "description": "What the interviews are actually testing.",
+      "video": null
+    },
+    {
+      "slug": "side-transferable-skills",
+      "series": "side",
+      "episode": 4,
+      "title": "Transferable SWE skills",
+      "description": "The software engineering you already have, and where it carries the job.",
+      "video": null
+    }
+  ]
+}

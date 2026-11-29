@@ -1,0 +1,620 @@
+/*
+  The lesson videos, on a page.
+
+  Background #090A18 is background_color in manim.cfg.
+  The rest of the palette, and the two fonts, are PALETTE / FONT / MONO_FONT
+  in the animation project's src/swe2mle/theme.py. The wordmark is the one
+  brand.py draws: "swe" in the text color, "2" in brand violet, "mle" in
+  the input blue, JetBrains Mono, bold. Headlines are Space Grotesk light.
+  The haze sits on the bottom edge only. There is no full-frame gradient.
+*/
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/JetBrainsMono.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #090a18;
+  --text: #eceaf4;
+  --muted: #8a87a6;
+  --brand: #a88bff;
+  --haze: #5b2fc9;
+  --primary: #5b9dff;
+  --secondary: #ffb547;
+  --accent: #ff5c8a;
+  --positive: #3ddc97;
+  --surface: #15142a;
+  --line: rgba(138, 135, 166, 0.22);
+  --header: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("../assets/stars.svg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  left: 50%;
+  bottom: -28vh;
+  width: 150vw;
+  height: 58vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(91, 47, 201, 0.5), rgba(91, 47, 201, 0) 68%);
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--bg);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+.soon-title {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--primary);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  transform: translateY(-160%);
+  z-index: 20;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.wrap {
+  width: min(70rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.wordmark {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.wordmark .two {
+  color: var(--brand);
+}
+
+.wordmark .mle {
+  color: var(--primary);
+}
+
+.kicker,
+h2.section-label {
+  margin: 0 0 0.7rem;
+  color: var(--brand);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.kicker a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kicker a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(9, 10, 24, 0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header);
+  gap: 1rem;
+}
+
+.site-header .wordmark {
+  font-size: 1.05rem;
+}
+
+.site-header nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-header nav a:hover {
+  color: var(--brand);
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(2.4rem, 6vw, 5.2rem) 0 clamp(2.8rem, 6vw, 4.5rem);
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 9.2em;
+  font-size: clamp(2.7rem, 6.4vw, 4.7rem);
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.stats {
+  margin: 1.15rem 0 1.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lens {
+  width: min(17.5rem, 72vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  background: rgba(21, 20, 42, 0.6);
+  border: 1.5px solid rgba(138, 135, 166, 0.7);
+  box-shadow:
+    0 0 0 1.1rem rgba(91, 47, 201, 0.05),
+    0 0 4.5rem 0.6rem rgba(91, 47, 201, 0.32);
+}
+
+.lens .emblem {
+  width: 68%;
+  height: 68%;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  color: var(--surface);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.pill .label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--text);
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.pill .knob {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  border-radius: 50%;
+  transition: transform 160ms ease;
+}
+
+.pill:hover .knob {
+  transform: translateX(3px);
+}
+
+.curriculum {
+  padding-bottom: 1rem;
+}
+
+.order {
+  max-width: 42rem;
+  margin: 0 0 1.4rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--brand);
+  color: var(--muted);
+}
+
+.order .kicker {
+  margin-bottom: 0.35rem;
+}
+
+.order p:last-child {
+  margin: 0;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(21, 20, 42, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.toc a span {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--brand);
+}
+
+.toc a:hover {
+  border-color: rgba(168, 139, 255, 0.7);
+}
+
+.series {
+  scroll-margin-top: 5rem;
+  margin: 0 0 0.9rem;
+  padding: 1.25rem 1.15rem 0.45rem;
+  background: rgba(21, 20, 42, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+}
+
+.series h3 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.blurb {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.series-note {
+  max-width: 40rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.part {
+  margin: 1.15rem 0.4rem 0.1rem;
+  color: var(--brand);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.lessons {
+  list-style: none;
+  margin: 0.35rem 0 0.4rem;
+  padding: 0;
+}
+
+.lessons a {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0.2rem 0.85rem;
+  align-items: baseline;
+  padding: 0.78rem 0.45rem;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.lessons a:hover {
+  background: rgba(236, 234, 244, 0.045);
+}
+
+.ep {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--brand);
+}
+
+.lesson-title {
+  font-weight: 500;
+}
+
+.status {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.status-soon {
+  color: var(--muted);
+}
+
+.status-ready {
+  color: var(--positive);
+}
+
+.status-ready::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--positive);
+  transform: translateY(0.05em);
+}
+
+.lesson {
+  padding: clamp(1.8rem, 4vw, 3.2rem) 0 1rem;
+}
+
+.lesson h1 {
+  margin: 0 0 0.9rem;
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 5vw, 3.7rem);
+}
+
+.summary {
+  max-width: 40rem;
+  margin: 0 0 1.6rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.player {
+  position: relative;
+  width: min(100%, 60rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 130% 70% at 50% 118%, rgba(91, 47, 201, 0.55), transparent 62%),
+    url("../assets/stars.svg");
+  background-repeat: no-repeat;
+  background-position: center, center;
+  background-size: auto, cover;
+  border: 1px solid rgba(138, 135, 166, 0.32);
+  border-radius: 1rem;
+}
+
+.player video,
+.player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+.soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.soon .wordmark {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.soon-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.soon-note {
+  margin: 0.2rem 0 0;
+  max-width: 22rem;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.endcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-top: 2.4rem;
+}
+
+.endcard .kicker {
+  margin: 0;
+}
+
+.prev-row {
+  margin: 0.2rem 0 0;
+}
+
+.prev {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.prev:hover {
+  color: var(--primary);
+}
+
+.site-footer {
+  margin-top: 3.5rem;
+  padding: 1.6rem 0 2.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer .wordmark {
+  font-size: 1.55rem;
+}
+
+.site-footer p {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+}
+
+@media (min-width: 880px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .lens {
+    justify-self: end;
+    width: 18.5rem;
+  }
+}
+
+@media (max-width: 879px) {
+  .lens {
+    width: 9.5rem;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(70rem, calc(100% - 1.7rem));
+  }
+
+  .lessons a {
+    grid-template-columns: 2.3rem minmax(0, 1fr);
+  }
+
+  .status {
+    grid-column: 2;
+  }
+
+  .series {
+    padding-inline: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pill .knob {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .series,
+  .toc a {
+    background: var(--surface);
+  }
+
+  .site-header {
+    background: var(--bg);
+  }
+}
