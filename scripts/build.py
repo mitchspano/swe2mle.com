@@ -265,7 +265,7 @@ def document(
 <meta property="og:image" content="{SITE}/assets/hero.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Learning Functions from Data. The frame the first lesson opens on.">
+<meta property="og:image:alt" content="The swe2mle wordmark and the line software engineer → ML engineer, on the starfield.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(social_title)}">
 <meta name="twitter:description" content="{e(description)}">
@@ -345,9 +345,7 @@ def home_page(data: dict, embeds: dict[str, Embed]) -> str:
     stats = f"{len(numbered)} series · {len(data['lessons'])} lessons"
     if any(series["id"] == "side" for series in data["series"]):
         stats += " · a side track"
-    first = flat[0][1]
-    first_href = f"/lessons/{first['slug']}/"
-    description = f'{course["tagline"].rstrip(".")}. {course["pitch"]}'
+    description = course["tagline"]
     payload = {
         "@context": "https://schema.org",
         "@type": "Course",
@@ -360,15 +358,13 @@ def home_page(data: dict, embeds: dict[str, Embed]) -> str:
     linked = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
     body = f"""<article class="wrap home">
   <figure class="still">
-    <a href="{e(first_href)}">
-      <img src="/assets/hero.png" width="1920" height="1080" alt="Learning Functions from Data. The frame the first lesson opens on.">
-    </a>
-    <figcaption><a href="{e(first_href)}">Start with episode 1</a></figcaption>
+    <img src="/assets/hero.png" width="1920" height="1080" alt="The swe2mle wordmark and the line software engineer → ML engineer, on the starfield.">
+    <figcaption>The channel sting.</figcaption>
   </figure>
   <div class="prose">
     <p class="byline">{e(course["author"])}</p>
     <h1>{e(course["headline"])}</h1>
-    <p>{e(course["tagline"])} {e(course["pitch"])}</p>
+    <p>{e(course["tagline"])}</p>
     <p>{e(stats)}</p>
   </div>
   <div id="curriculum" class="syllabus">
